@@ -1,7 +1,7 @@
 ---
 import SubPage from '../layouts/SubPage.astro';
-const phoneNumber = "08069578358";
-const displayPhone = "08069 578358";
+const phoneNumber = "09502530203";
+const displayPhone = "095025 30203";
 ---
 
 <SubPage title="Contact Us | Book RO Service" pageTitle="Contact Us">
@@ -31,15 +31,67 @@ const displayPhone = "08069 578358";
       </div>
     </div>
 
-    <!-- Simple Form UI -->
+    <!-- Simple Form UI (Web3Forms integrated) -->
     <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 mt-6">
       <h3 class="font-bold text-gray-900 mb-4 text-[16px]">Send us a message</h3>
-      <form class="space-y-3">
-        <input type="text" placeholder="Your Name" class="w-full border border-gray-300 rounded-xl px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <input type="tel" placeholder="Phone Number" class="w-full border border-gray-300 rounded-xl px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <textarea placeholder="Your Message" rows="3" class="w-full border border-gray-300 rounded-xl px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-        <button type="button" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md active:scale-95 transition-transform">Submit Message</button>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
+        <!-- Web3Forms required fields -->
+        <input type="hidden" name="access_key" value="YAHAN_NAYI_KEY_PASTE_KAREIN" />
+        <input type="hidden" name="subject" value="Contact Page Inquiry - Book RO Service" />
+        <input type="hidden" name="botcheck" style="display:none" />
+
+        <input type="text" name="name" placeholder="Your Name" required class="w-full border border-gray-300 rounded-xl px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <input type="email" name="email" placeholder="Your Email" required class="w-full border border-gray-300 rounded-xl px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <input type="tel" name="phone" placeholder="Phone Number" required class="w-full border border-gray-300 rounded-xl px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <textarea name="message" placeholder="Your Message" rows="3" required class="w-full border border-gray-300 rounded-xl px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md active:scale-95 transition-transform">Submit Message</button>
+        
+        <!-- Result message yahan dikhega -->
+        <div id="result" class="text-center text-sm mt-2"></div>
       </form>
     </div>
   </div>
 </SubPage>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("contact-form");
+    const result = document.getElementById("result");
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      result.innerHTML = "Sending...";
+      result.style.color = "#333";
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: json,
+      })
+        .then(async (response) => {
+          let json = await response.json();
+          if (response.status == 200) {
+            result.style.color = "green";
+            result.innerHTML = json.message;
+            form.reset();
+          } else {
+            result.style.color = "red";
+            result.innerHTML = json.message;
+          }
+        })
+        .catch((error) => {
+          result.style.color = "red";
+          result.innerHTML = "Something went wrong!";
+        });
+    });
+  });
+</script>
