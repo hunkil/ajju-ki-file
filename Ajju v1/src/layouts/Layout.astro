@@ -1,0 +1,21 @@
+---
+import '../styles/global.css';
+export interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Trusted RO Service Centre" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <!-- YAHAN SE pb-24 HATA DIYA HAI -->
+  <body class="bg-gray-50 text-gray-800 font-sans antialiased">
+    <slot />
+  </body>
+</html>
